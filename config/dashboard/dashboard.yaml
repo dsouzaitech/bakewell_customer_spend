@@ -1,0 +1,20 @@
+# config/dashboard.yaml
+# Business Analytics Dashboard settings (Phase 10).
+
+report_dir: "reports/dashboards"
+
+# Plotly JS: "cdn" (smaller files, requires internet) or true (offline bundle)
+include_plotlyjs: "cdn"
+
+# Chart sections to generate (all enabled by default)
+sections:
+  revenue:      true
+  customer:     true
+  regional:     true
+  categories:   true
+  forecast:     true
+  features:     true
+  mlflow:       true
+
+# Top-N customers shown in the top-customers bar chart
+top_n_customers: 20

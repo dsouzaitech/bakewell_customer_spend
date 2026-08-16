@@ -1,0 +1,47 @@
+# config/app.yaml
+# Application-level settings (API server, paths, ML hyperparameter defaults).
+
+debug: ${oc.env:APP_DEBUG,false}
+
+# ── API server ────────────────────────────────────────────────────────────────
+api:
+  host:    ${oc.env:API_HOST,0.0.0.0}
+  port:    ${oc.env:API_PORT,8000}
+  workers: ${oc.env:API_WORKERS,1}
+  reload:  ${oc.env:API_RELOAD,true}
+  title:   "Bakewell Customer Spend Intelligence API"
+  version: "0.1.0"
+  description: >
+    REST API for customer spend intelligence, revenue prediction,
+    and customer segment management.
+  docs_url:    /docs
+  redoc_url:   /redoc
+  openapi_url: /openapi.json
+
+# ── Data paths ────────────────────────────────────────────────────────────────
+paths:
+  data_raw:       ${oc.env:DATA_RAW_DIR,data/raw}
+  data_processed: ${oc.env:DATA_PROCESSED_DIR,data/processed}
+  data_synthetic: ${oc.env:DATA_SYNTHETIC_DIR,data/synthetic}
+  models:         ${oc.env:MODELS_DIR,models}
+  reports:        ${oc.env:REPORTS_DIR,reports}
+
+# ── Optuna hyperparameter search ──────────────────────────────────────────────
+optuna:
+  n_trials: ${oc.env:OPTUNA_N_TRIALS,100}
+  timeout:  ${oc.env:OPTUNA_TIMEOUT,3600}
+  direction: minimize           # minimize or maximize
+  metric: rmse                  # primary evaluation metric
+
+# ── Feature engineering defaults ─────────────────────────────────────────────
+features:
+  lookback_days: [7, 14, 30, 60, 90, 180, 365]
+  rfm_quantiles: 4              # number of RFM quantile buckets
+
+# ── Model training defaults ───────────────────────────────────────────────────
+training:
+  test_size: 0.2
+  val_size: 0.1
+  random_state: 42
+  cv_folds: 5
+  early_stopping_rounds: 50

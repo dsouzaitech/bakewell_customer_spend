@@ -1,0 +1,33 @@
+# config/tuning.yaml
+# Hyperparameter optimisation settings (Phase 6 -- Optuna + MLflow).
+# Override at CLI: uv run main.py tune run tuning.n_trials=100
+
+# Models to optimise (subset of ALL_TUNABLE_MODELS).
+models:
+  - random_forest
+  - xgboost
+  - lightgbm
+  - catboost
+
+# Optuna study settings
+n_trials: 50
+timeout_s: null          # Wall-clock budget per model in seconds (null = unlimited)
+n_folds: 5              # CV folds per trial
+random_state: 42
+
+# Sampler / pruner (informational -- currently hard-coded to TPE + Median)
+sampler: tpe
+pruner: median
+pruner_n_startup_trials: 5
+pruner_n_warmup_steps: 2
+
+# Training data settings (passed to TrainingDataLoader)
+horizon_days: 90
+test_size: 0.2
+
+# Model registry
+register_best_model: true
+model_version: "0.1.0"
+
+# Artifact settings
+model_dir: "models"

@@ -1,0 +1,19 @@
+# config/prediction.yaml
+# Production prediction pipeline settings (Phase 8).
+
+# MLflow Registry
+stage: Production              # Registry stage to load from
+
+# Prediction window (should match training horizon)
+horizon_days: 90
+
+# Output settings
+save_to_db: true               # INSERT into monthly_predictions
+export_csv: true               # Write CSV under reports/predictions/
+log_to_mlflow: true            # Log inference metadata to MLflow
+
+# Inference experiment (separate from training + evaluation)
+inference_experiment_name: "bakewell-inference"
+
+# Report root
+report_dir: "reports/predictions"

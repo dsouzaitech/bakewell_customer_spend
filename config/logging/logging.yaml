@@ -1,0 +1,37 @@
+# config/logging.yaml
+# Loguru sink definitions.
+# The application reads this config in src/utils/logging.py to configure sinks
+# at startup.  Add extra sinks (e.g. a remote aggregator) here without
+# touching application code.
+
+level: ${oc.env:APP_LOG_LEVEL,INFO}
+
+sinks:
+  # ── Stdout sink (human-readable, coloured in terminals) ───────────────────
+  console:
+    enabled: true
+    colorize: true
+    format: "<green>{time:YYYY-MM-DD HH:mm:ss.SSS}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> — <level>{message}</level>"
+    level: ${oc.env:APP_LOG_LEVEL,DEBUG}
+
+  # ── Rotating file sink (structured JSON for log aggregation) ──────────────
+  file:
+    enabled: true
+    path: ${oc.env:LOG_DIR,logs}/bakewell_{time:YYYY-MM-DD}.log
+    rotation: ${oc.env:LOG_ROTATION,"500 MB"}
+    retention: ${oc.env:LOG_RETENTION,"14 days"}
+    compression: gz
+    serialize: false          # set true to emit JSON lines
+    enqueue: true             # non-blocking async writes
+    level: INFO
+    format: "{time:YYYY-MM-DD HH:mm:ss.SSS} | {level: <8} | {name}:{function}:{line} — {message}"
+
+  # ── Error-only sink for quick triage ─────────────────────────────────────
+  error_file:
+    enabled: true
+    path: ${oc.env:LOG_DIR,logs}/bakewell_errors_{time:YYYY-MM-DD}.log
+    rotation: "100 MB"
+    retention: "30 days"
+    compression: gz
+    level: ERROR
+    serialize: true           # JSON for structured error ingestion

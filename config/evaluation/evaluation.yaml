@@ -1,0 +1,38 @@
+# config/evaluation.yaml
+# Model evaluation settings (Phase 7).
+# Override at CLI: uv run main.py evaluate run evaluation.horizon_days=180
+
+# Data settings (must match the horizon used during training)
+horizon_days: 90
+test_size: 0.2
+random_state: 42
+
+# SHAP settings
+shap:
+  enabled: true
+  max_samples: 500        # background samples for SHAP (capped for speed)
+  max_display: 20         # features shown in SHAP summary/bar plots
+
+# Plot settings
+plots:
+  dpi: 150
+  figsize_wide: [12, 5]
+  figsize_square: [7, 7]
+  figsize_tall: [10, 6]
+
+# Report output root
+report_dir: "reports/evaluation"
+
+# MLflow experiment for evaluations (separate from training experiment)
+mlflow_experiment_name: "bakewell-model-evaluation"
+
+# Model registry
+registered_model_name: "bakewell-spend-predictor"
+auto_promote_best: true   # automatically transition best model to Production
+
+# MySQL: how many recent training runs to evaluate (0 = all)
+max_recent_runs: 0
+
+# Evaluation split to rank models by
+ranking_split: "test"
+ranking_metric: "rmse"    # rmse | mae | r2

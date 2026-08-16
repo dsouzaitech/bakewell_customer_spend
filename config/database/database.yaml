@@ -1,0 +1,16 @@
+# config/database.yaml
+# MySQL connection and connection-pool settings.
+# Sensitive values (passwords) are always read from environment variables.
+
+host:         ${oc.env:DB_HOST,localhost}
+port:         ${oc.env:DB_PORT,3306}
+name:         ${oc.env:DB_NAME,bakewell_spend}
+user:         ${oc.env:DB_USER,root}
+password:     ${oc.env:DB_PASSWORD,""}
+
+# Connection pool
+pool_size:    ${oc.env:DB_POOL_SIZE,10}
+max_overflow: ${oc.env:DB_MAX_OVERFLOW,20}
+pool_timeout: ${oc.env:DB_POOL_TIMEOUT,30}
+pool_recycle: ${oc.env:DB_POOL_RECYCLE,1800}
+echo_sql:     ${oc.env:DB_ECHO_SQL,false}

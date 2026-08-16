@@ -1,0 +1,12 @@
+# config/api.yaml
+# FastAPI service settings (Phase 9).
+
+host: "0.0.0.0"
+port: 8000
+reload: false        # set true for development (--reload flag)
+workers: 1           # uvicorn workers (increase in production)
+log_level: "info"
+
+# CORS — lock down in production
+cors_origins:
+  - "*"

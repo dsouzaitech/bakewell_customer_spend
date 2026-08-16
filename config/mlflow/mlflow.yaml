@@ -1,0 +1,34 @@
+# config/mlflow.yaml
+# MLflow experiment tracking configuration.
+# Default: local SQLite backend + local artifact storage.
+# No external services required for development.
+#
+# To switch to a remote tracking server, override at the CLI:
+#   uv run main.py train run mlflow.tracking_uri=http://mlflow.internal:5000
+#
+# Environment variable overrides (highest priority):
+#   MLFLOW_TRACKING_URI       -> tracking_uri
+#   MLFLOW_EXPERIMENT_NAME    -> experiment_name
+#   MLFLOW_BACKEND_STORE_URI  -> backend_store_uri
+
+# Backend: SQLite file in mlruns/ (local dev default)
+# For remote: postgresql://user:pass@host/mlflow
+backend_store_uri: "sqlite:///mlruns/mlflow.db"
+
+# Tracking URI: same as backend for SQLite setups
+# For remote server: http://mlflow.internal:5000
+tracking_uri: "sqlite:///mlruns/mlflow.db"
+
+# Artifact storage: local directory (relative to project root)
+# For S3: s3://your-bucket/bakewell-mlartifacts
+artifact_location: "mlartifacts"
+
+# Experiment groups all training runs for this project
+experiment_name: "bakewell-spend-intelligence"
+
+# Name used when registering production models in the Model Registry
+registered_model_name: "bakewell-spend-predictor"
+
+# Master switch: set to false to disable all MLflow operations
+# Useful in unit tests to avoid filesystem side-effects
+enabled: true

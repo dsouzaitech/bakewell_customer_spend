@@ -1,0 +1,21 @@
+# config/config.yaml
+# Root Hydra configuration.  Composes sub-configs from the defaults list.
+# Override any value at the CLI: uv run bakewell <cmd> database.pool_size=20
+
+defaults:
+  - database: database
+  - logging: logging
+  - app: app
+  - mlflow: mlflow
+  - tuning: tuning
+  - evaluation: evaluation
+  - prediction: prediction
+  - api: api
+  - dashboard: dashboard
+  - _self_         # values in this file take priority over composed configs
+
+# Top-level metadata — used for logging context and health-check responses.
+project:
+  name: "Bakewell Customer Spend Intelligence"
+  version: "0.1.0"
+  environment: ${oc.env:APP_ENV,development}
